@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        /* Base page styling */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212; /* Deep, dark background */
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* Heart shape construction using pseudo-elements */
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 60px;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            border-radius: 50px 50px 0 0;
+            background: #e74c3c; /* Classic red */
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.5); /* Soft glow */
+        }
+
+        .heart::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Smooth pulsing animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Typing text styling */
+        #message {
+            font-size: 2.5rem;
+            text-align: center;
+            min-height: 3.5rem;
+            border-right: 3px solid #ffffff; /* Simulates a text cursor */
+            padding-right: 5px;
+            animation: blink 0.8s step-end infinite;
+            letter-spacing: 2px;
+        }
+
+        /* Cursor blink animation */
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart"></div>
+    <div id="message"></div>
+
+    <script>
+        // The message to be typed out
+        const text = "I'm sorry, I love you.";
+        const messageElement = document.getElementById('message');
+        let index = 0;
+
+        // Function to create the typing delay effect
+        function typeWriter() {
+            if (index < text.length) {
+                messageElement.innerHTML += text.charAt(index);
+                index++;
+                // 150ms delay between each letter
+                setTimeout(typeWriter, 150);
+            } else {
+                // Optional: Stop the blinking cursor after typing is done by removing the border
+                setTimeout(() => {
+                    messageElement.style.borderRight = "none";
+                }, 3000);
+            }
+        }
+
+        // Wait 1.5 seconds before starting the typing animation for dramatic effect
+        setTimeout(typeWriter, 1500);
+    </script>
+</body>
+</html>
